@@ -9,6 +9,7 @@ def test_complete_task():
 
 def test_create_task():
     my_task = task_manager.create_task("Проверить создание")
+    assert my_task["title"] == ("Проверить создание")
     assert my_task["done"] == False
 
 

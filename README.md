@@ -92,6 +92,7 @@ python -m venv .venv
 
 у новой задачи статус False;
 после complete_task статус становится True;
+новая задача сохраняет название, переданное в create_task.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest test_task_manager.py
