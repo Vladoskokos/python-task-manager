@@ -74,3 +74,15 @@ python task_manager.py
 
 - Меню не запускается;
 - Исходный файл не перезаписывается.
+
+
+## Проверки
+
+
+у новой задачи статус False;
+после complete_task статус становится True;
+команда запуска — python test_task_manager.py.
+
+```powershell
+python test_task_manager.py
+```
