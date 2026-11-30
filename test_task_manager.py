@@ -13,7 +13,18 @@ def test_create_task():
     assert my_task["done"] == False
 
 
+def test_complete_by_number():
+    first_task = task_manager.create_task("Прочитать главу")
+    second_task = task_manager.create_task("Погулять")
+    tasks = [first_task, second_task]
+    result = task_manager.complete_by_number(tasks, "2")
+    assert result == True
+    assert second_task["done"] == True
+    assert first_task["done"] == False
+
+
 if __name__ == "__main__":
     test_create_task()
     test_complete_task()
-    print("Обе проверки пройдены")
+    test_complete_by_number()
+    print("Все проверки пройдены")
