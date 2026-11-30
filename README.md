@@ -76,13 +76,23 @@ python task_manager.py
 - Исходный файл не перезаписывается.
 
 
+## Подготовка к проверкам
+
+
+При первой настройке создают окружение и устанавливают пакеты из requirements-dev.txt
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+```
+
+
 ## Проверки
 
 
 у новой задачи статус False;
 после complete_task статус становится True;
-команда запуска — python test_task_manager.py.
 
 ```powershell
-python test_task_manager.py
+.\.venv\Scripts\python.exe -m pytest test_task_manager.py
 ```
