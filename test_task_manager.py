@@ -53,6 +53,13 @@ def test_complete_by_number_zero():
     assert first_task["done"] == False
 
 
+def test_complete_by_number_empty_list():
+    tasks = []
+    result = task_manager.complete_by_number(tasks, "1")
+    assert result == False
+    assert tasks == []
+
+
 if __name__ == "__main__":
     test_create_task()
     test_complete_task()
@@ -60,4 +67,5 @@ if __name__ == "__main__":
     test_complete_by_number_invalid_text()
     test_complete_by_number_out_of_range()
     test_complete_by_number_zero()
+    test_complete_by_number_empty_list()
     print("Все проверки пройдены")
