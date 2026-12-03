@@ -33,9 +33,20 @@ def test_complete_by_number_invalid_text():
     assert first_task["done"] == False
 
 
+def test_complete_by_number_out_of_range():
+    first_task = task_manager.create_task("Прочитать главу")
+    second_task = task_manager.create_task("Погулять")
+    tasks = [first_task, second_task]
+    result = task_manager.complete_by_number(tasks, "3")
+    assert result == False
+    assert second_task["done"] == False
+    assert first_task["done"] == False
+
+
 if __name__ == "__main__":
     test_create_task()
     test_complete_task()
     test_complete_by_number()
     test_complete_by_number_invalid_text()
+    test_complete_by_number_out_of_range()
     print("Все проверки пройдены")
