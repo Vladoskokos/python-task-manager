@@ -1,15 +1,19 @@
 import json
+import pathlib
+
+SCRIPT_DIR = pathlib.Path(__file__).parent
+TASKS_PATH = SCRIPT_DIR / "tasks.json"
 
 
 def save_tasks(task_list):
     json_text = json.dumps(task_list, ensure_ascii=False)
-    with open("tasks.json", "w", encoding="utf-8") as tasks_file:
+    with open(TASKS_PATH, "w", encoding="utf-8") as tasks_file:
         tasks_file.write(json_text)
 
 
 def load_tasks():
     try:
-        with open("tasks.json", "r", encoding="utf-8") as tasks_file:
+        with open(TASKS_PATH, "r", encoding="utf-8") as tasks_file:
             json_text = tasks_file.read()
         loaded_data = json.loads(json_text)
         if not isinstance(loaded_data, list):
